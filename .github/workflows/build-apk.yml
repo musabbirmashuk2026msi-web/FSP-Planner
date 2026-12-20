@@ -30,15 +30,19 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease
+        run: |
+          ./gradlew assembleRelease
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)
+          test -n "$APK"
+          cp "$APK" app/build/outputs/apk/release/FSP-Planner.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: FSP-Planner-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: app/build/outputs/apk/release/FSP-Planner.apk
       - name: Publish latest release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: FSP Planner Latest
-          files: app/build/outputs/apk/release/app-release.apk
+          files: app/build/outputs/apk/release/FSP-Planner.apk
