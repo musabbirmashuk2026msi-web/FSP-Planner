@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1A241C">
+<link rel="manifest" href="./manifest.json">
+<title>FSP / DF Tactical Planner</title>
+<style>
+:root{--ink:#d9c99a;--gold:#d7a94a;--green:#1a241c;--panel:#202d25;--line:#52604f;--red:#c95c4b;--cyan:#79b7a3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--green);color:#edf0e6}.top{height:58px;background:#111a15;border-bottom:1px solid #4b5847;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:20}.brand{font-weight:800;letter-spacing:1.6px;color:var(--ink)}.brand b{color:var(--gold)}.actions{display:flex;gap:6px}.btn{border:1px solid #68765f;background:#26372d;color:#fff;padding:8px 10px;border-radius:4px;cursor:pointer}.btn:hover{background:#33483a}.danger{border-color:#8d5b51}.tabs{display:flex;background:#17231d;border-bottom:1px solid #465442;overflow:auto}.tab{border:0;border-right:1px solid #465442;background:transparent;color:#bdc7b8;padding:11px 14px;cursor:pointer}.tab.active{color:#fff;background:#314136;border-bottom:3px solid var(--gold)}.wrap{max-width:1500px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}.card{grid-column:span 4;background:var(--panel);border:1px solid #40513f;border-radius:5px;padding:12px}.card.wide{grid-column:span 8}.card.full{grid-column:span 12}.card h3{margin:0 0 10px;font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.8px}.field{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field label{font-size:11px;color:#bac7b5;text-transform:uppercase}input,select,textarea{width:100%;border:1px solid #5a6957;background:#121a16;color:#f2f4ed;border-radius:3px;padding:8px;font-size:13px}textarea{min-height:65px;resize:vertical}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #465443;padding:7px;text-align:left}th{background:#162019;color:var(--ink)}.status{display:inline-block;padding:3px 7px;border-radius:10px;background:#44513e;font-size:11px}.status.live{background:#55704f}.timeline{position:relative;height:112px;background:#111914;border:1px solid #465443;overflow-x:auto}.time-head{display:grid;grid-template-columns:55px repeat(12,1fr);height:28px;border-bottom:1px solid #465443}.time-head div{border-right:1px solid #3a4638;text-align:center;font-size:10px;padding-top:7px}.timeline-row{height:40px;display:grid;grid-template-columns:55px 1fr;border-bottom:1px solid #2e3a30}.row-name{font-size:10px;padding:13px 5px}.row-track{position:relative;background:repeating-linear-gradient(90deg,#202b23 0,#202b23 calc(8.333% - 1px),#3a4638 calc(8.333% - 1px),#3a4638 8.333%)}.bar{position:absolute;height:25px;top:7px;border-radius:3px;background:var(--gold);color:#1a241c;font-size:10px;padding:6px 7px;cursor:grab}.bar.smoke{background:var(--cyan)}.bar.red{background:var(--red);color:white}.map{position:relative;height:420px;border:1px solid #465443;border-radius:5px;overflow:hidden;background-color:#2f3b32;background-image:linear-gradient(30deg,rgba(255,255,255,.025) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.025) 87.5%),linear-gradient(150deg,rgba(255,255,255,.025) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.025) 87.5%),linear-gradient(30deg,rgba(255,255,255,.025) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.025) 87.5%),linear-gradient(150deg,rgba(255,255,255,.025) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.025) 87.5%);background-size:80px 140px}.map canvas{position:absolute;inset:0;width:100%;height:100%}.target{position:absolute;width:18px;height:18px;border:3px solid #ef6b5a;border-radius:50%;transform:translate(-50%,-50%);cursor:move}.target:after{content:attr(data-label);position:absolute;left:20px;top:-7px;color:#fff;font-size:11px;text-shadow:0 1px 2px #000}.gun{position:absolute;width:12px;height:12px;background:#d7a94a;transform:rotate(45deg);cursor:move}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi{font-size:24px;color:#fff;font-weight:800}.sub{font-size:11px;color:#99a995}.print-only{display:none}@media(max-width:900px){.card,.card.wide{grid-column:span 12}.grid2{grid-template-columns:1fr}.map{height:360px}}@media print{body{background:#fff;color:#111}.top,.tabs,.actions{display:none}.page{display:none!important}.print-only{display:block}.card{break-inside:avoid;border:1px solid #777;background:#fff;color:#111}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">FSP <b>/ DF</b> PLANNER</div>
+  <div class="actions">
+    <button class="btn" onclick="newPlan()">New</button><button class="btn" onclick="savePlan()">Save</button>
+    <button class="btn" onclick="openPlan()">Open</button><button class="btn" onclick="exportJSON()">Export</button>
+    <button class="btn" onclick="window.print()">Print</button>
+  </div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-page="mission">Mission</button><button class="tab" data-page="weapon">Weapons</button>
+  <button class="tab" data-page="timeline">Timeline</button><button class="tab" data-page="map">Map / Targets</button>
+  <button class="tab" data-page="forms">Forms</button>
+</nav>
+<main class="wrap">
+<section id="mission" class="page active">
+  <div class="grid">
+    <div class="card"><h3>Plan Identity</h3>
+      <div class="field-row"><div class="field"><label>Plan type</label><select id="planType"><option>OFFENSIVE FSP</option><option>DEFENSIVE DF</option></select></div><div class="field"><label>Designation</label><input id="designation" value="FSP-01"></div></div>
+      <div class="field"><label>Operation / unit</label><input id="operation" value="112 E BENGAL / HARD PUNCH"></div>
+      <div class="field"><label>Effective time</label><input id="effective" type="datetime-local"></div>
+    </div>
+    <div class="card"><h3>Mission Summary</h3><div class="field"><label>Task</label><textarea id="task">Destroy enemy infantry and weapon positions in sector.</textarea></div><div class="field"><label>Purpose</label><textarea id="purpose">Disrupt enemy assault and protect own forward position.</textarea></div></div>
+    <div class="card"><h3>Quick Status</h3><div class="grid2"><div><div class="kpi" id="taskCount">3</div><div class="sub">Targets</div></div><div><div class="kpi" id="roundCount">126</div><div class="sub">Rounds</div></div><div><div class="kpi">60 / 25 / 15</div><div class="sub">HE Distribution</div></div><div><div class="kpi"><span class="status live">READY</span></div><div class="sub">Plan status</div></div></div></div>
+    <div class="card full"><h3>Target Table</h3><table id="targetsTable"><thead><tr><th>Target</th><th>Grid</th><th>Type</th><th>Priority</th><th>Rounds</th></tr></thead><tbody>
+      <tr><td>GT101</td><td>4123 6871</td><td>Infantry</td><td>Priority 1</td><td>48</td></tr><tr><td>GT102</td><td>4141 6884</td><td>MG Post</td><td>Priority 2</td><td>42</td></tr><tr><td>DUST1</td><td>4160 6846</td><td>Trench</td><td>Priority 3</td><td>36</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+<section id="weapon" class="page">
+  <div class="grid">
+    <div class="card"><h3>Weapon / Ammunition</h3><div class="field-row"><div class="field"><label>Weapon</label><select id="weaponType"><option>105 mm L118</option><option>122 mm D-30</option><option>155 mm M777</option></select></div><div class="field"><label>Charge</label><select><option>Full</option><option>Reduced</option><option>Super</option></select></div></div><div class="field-row"><div class="field"><label>Phase</label><select id="phase"><option value="1">Phase I</option><option value="2">Phase II</option><option value="3">Phase III</option></select></div><div class="field"><label>ROF (rds/min)</label><input id="rof" type="number" min="1" max="12" value="4"></div></div></div>
+    <div class="card"><h3>Shell Distribution</h3><div class="field-row"><div class="field"><label>HE %</label><input id="he" type="number" value="60"></div><div class="field"><label>Smoke %</label><input id="smoke" type="number" value="25"></div></div><div class="field-row"><div class="field"><label>Illum %</label><input id="illum" type="number" value="15"></div><div class="field"><label>Total rounds</label><input id="totalRounds" type="number" value="126"></div></div><button class="btn" onclick="calculateShells()">Calculate Distribution</button></div>
+    <div class="card"><h3>Distribution Result</h3><div id="shellResult" class="grid2"><div><div class="kpi">76</div><div class="sub">HE</div></div><div><div class="kpi">32</div><div class="sub">Smoke</div></div><div><div class="kpi">19</div><div class="sub">Illumination</div></div></div></div>
+  </div>
+</section>
+<section id="timeline" class="page">
+  <div class="grid"><div class="card full"><h3>Interactive Task Timeline</h3><div class="timeline">
+    <div class="time-head"><div>MIN</div><div>05</div><div>10</div><div>15</div><div>20</div><div>25</div><div>30</div><div>35</div><div>40</div><div>45</div><div>50</div><div>55</div><div>60</div></div>
+    <div class="timeline-row"><div class="row-name">GT101</div><div class="row-track"><div class="bar" style="left:4%;width:24%">INTENSE 05–20</div></div></div>
+    <div class="timeline-row"><div class="row-name">GT102</div><div class="row-track"><div class="bar red" style="left:18%;width:32%">SHIFT 15–35</div></div></div>
+    <div class="timeline-row"><div class="row-name">SMOKE</div><div class="row-track"><div class="bar smoke" style="left:48%;width:18%">SMOKE 35–45</div></div></div>
+  </div></div></div>
+</section>
+<section id="map" class="page">
+  <div class="grid"><div class="card wide"><h3>Operational Map</h3><div class="map" id="mapArea">
+    <canvas id="mapCanvas"></canvas><div class="target" data-label="GT101" style="left:31%;top:37%"></div><div class="target" data-label="GT102" style="left:66%;top:31%"></div><div class="target" data-label="DUST1" style="left:72%;top:68%"></div><div class="gun" style="left:19%;top:73%" title="Battery A"></div>
+  </div></div><div class="card"><h3>Map Tools</h3><div class="field"><label>Overlay</label><select id="overlay"><option value="all">GT / Safety / Ranges</option><option value="gt">GT Lines</option><option value="safety">Safety Rings</option></select></div><div class="field"><label>Ruler distance (yd)</label><input id="distance" value="800"></div><button class="btn" onclick="document.getElementById('mapUpload').click()">Upload Map</button><input id="mapUpload" type="file" accept="image/*" hidden><button class="btn" onclick="exportMap()">Export PNG</button><button class="btn" onclick="addTarget()">Add Target</button></div></div>
+</section>
+<section id="forms" class="page">
+  <div class="grid"><div class="card full"><h3>Print / Export Package</h3><table><thead><tr><th>Document</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>Worksheet / Target List</td><td><span class="status live">Ready</span></td><td><button class="btn" onclick="window.print()">Print</button></td></tr><tr><td>Clean Trace PNG</td><td><span class="status live">Ready</span></td><td><button class="btn" onclick="exportMap()">Export</button></td></tr><tr><td>Gun Program</td><td><span class="status live">Ready</span></td><td><button class="btn" onclick="exportJSON()">Export JSON</button></td></tr></tbody></table></div></div>
+</section>
+<div class="print-only"><h1>Fire Support Plan / Defensive Fire</h1><p id="printSummary"></p></div>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');drawMap()}));
+const $=id=>document.getElementById(id);
+$('effective').value=new Date(Date.now()+86400000).toISOString().slice(0,16);
+function calculateShells(){let total=+$('totalRounds').value,he=+$('he').value,sm=+$('smoke').value,ill=+$('illum').value;if(he+sm+ill!==100){alert('HE, Smoke and Illumination must total 100%.');return}let h=Math.round(total*he/100),s=Math.round(total*sm/100),i=total-h-s;$('shellResult').innerHTML=`<div><div class="kpi">${h}</div><div class="sub">HE</div></div><div><div class="kpi">${s}</div><div class="sub">Smoke</div></div><div><div class="kpi">${i}</div><div class="sub">Illumination</div></div>`;$('roundCount').textContent=total}
+function collect(){return {designation:$('designation').value,type:$('planType').value,operation:$('operation').value,effective:$('effective').value,task:$('task').value,purpose:$('purpose').value,weapon:$('weaponType').value,phase:$('phase').value,rof:+$('rof').value,totalRounds:+$('totalRounds').value,he:+$('he').value,smoke:+$('smoke').value,illum:+$('illum').value}}
+function savePlan(){let data=JSON.stringify(collect());localStorage.setItem('fsp-planner-last',data);nativeSave('FSP-'+$('designation').value+'.json',data,'application/json')}
+function exportJSON(){let data=JSON.stringify(collect(),null,2);nativeSave('FSP-'+$('designation').value+'.json',data,'application/json')}
+function openPlan(){if(window.Android)window.Android.pickFile();else{let s=localStorage.getItem('fsp-planner-last');if(s){applyPlan(JSON.parse(s));return}alert('No saved plan in this browser.')}}
+window.__fspFilePicked=function(base64){try{let json=decodeURIComponent(atob(base64).split('').map(c=>'%' + ('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''));applyPlan(JSON.parse(json));}catch(e){alert('Invalid JSON mission file')}}
+function applyPlan(p){for(const [k,v] of Object.entries(p)){const map={designation:'designation',type:'planType',operation:'operation',effective:'effective',task:'task',purpose:'purpose',weapon:'weaponType',phase:'phase',rof:'rof',totalRounds:'totalRounds',he:'he',smoke:'smoke',illum:'illum'};if(map[k]&&$(map[k]))$(map[k]).value=v}calculateShells()}
+function newPlan(){if(!confirm('Clear the current mission fields?'))return;$('designation').value='FSP-01';$('operation').value='';$('task').value='';$('purpose').value='';}
+function nativeSave(name,text,mime){let data=btoa(unescape(encodeURIComponent(text)));if(window.Android)window.Android.saveFile(name,data);else{let blob=new Blob([text],{type:mime||'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}}
+function drawMap(){let c=$('mapCanvas'),r=c.getBoundingRect?c.getBoundingRect():c.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;let x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,r.width,r.height);x.strokeStyle='rgba(215,169,74,.75)';x.setLineDash([6,5]);document.querySelectorAll('.target').forEach(t=>{let tr=t.getBoundingClientRect(),mr=c.parentElement.getBoundingClientRect();x.beginPath();x.moveTo(tr.left-mr.left+9,tr.top-mr.top+9);x.lineTo(r.width*.19,r.height*.73);x.stroke();});let gun=document.querySelector('.gun'),gr=gun.getBoundingClientRect(),mr=c.parentElement.getBoundingClientRect();document.querySelectorAll('.target').forEach(t=>{let tr=t.getBoundingClientRect();x.beginPath();x.arc(tr.left-mr.left+9,tr.top-mr.top+9,62,0,Math.PI*2);x.strokeStyle='rgba(201,92,75,.45)';x.stroke()})}
+window.addEventListener('resize',drawMap);setTimeout(drawMap,100);
+function addTarget(){let n=document.querySelectorAll('.target').length+1,e=document.createElement('div');e.className='target';e.dataset.label='GT'+(100+n);e.style.left=(25+Math.random()*55)+'%';e.style.top=(20+Math.random()*55)+'%';$('mapArea').appendChild(e);enableDrag(e);drawMap()}
+function enableDrag(e){e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);let m=$('mapArea'),move=mv=>{let r=m.getBoundingClientRect();e.style.left=Math.max(0,Math.min(r.width,mv.clientX-r.left))+'px';e.style.left=((Math.max(0,Math.min(r.width,mv.clientX-r.left))/r.width)*100)+'%';e.style.top=((Math.max(0,Math.min(r.height,mv.clientY-r.top))/r.height)*100)+'%';drawMap()};e.onpointermove=move;e.onpointerup=()=>{e.onpointermove=null}}}
+document.querySelectorAll('.target').forEach(enableDrag);
+$('mapUpload').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader;r.onload=()=>{$('mapArea').style.backgroundImage=`url(${r.result})`; $('mapArea').style.backgroundSize='cover'};r.readAsDataURL(f)});
+function exportMap(){let c=$('mapCanvas'),a=document.createElement('a');a.download='FSP-map.png';a.href=c.toDataURL('image/png');a.click()}
+$('printSummary').textContent='Designation: '+$('designation').value+' | Operation: '+$('operation').value;
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js');
+</script>
+</body>
+</html>
